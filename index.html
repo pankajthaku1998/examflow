@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamFlow Pro — Examination Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="home-body">
+  <!-- Branded Sticky Header -->
+  <header class="home-navbar">
+    <div class="home-container home-nav-inner">
+      <a href="index.html" class="home-brand">
+        <div class="home-logo" id="home-brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <span class="home-brand-name" id="home-brand-name">ExamFlow Pro</span>
+          <span class="home-brand-tag" id="home-brand-tagline">Online Examination Portal</span>
+        </div>
+      </a>
+
+      <nav class="home-nav-links" id="home-nav-links">
+        <a href="#hero-section" class="home-nav-link">Home</a>
+        <a href="#notifications-section" class="home-nav-link" id="nav-papers-link">Notifications &amp; Papers</a>
+        <a href="#results-section" class="home-nav-link" id="nav-results-link">Results</a>
+        <a href="#cards-section" class="home-nav-link hidden" id="nav-more-link">Highlights</a>
+        <a href="candidate.html" class="btn btn-primary btn-sm">Candidate Login →</a>
+      </nav>
+
+      <button type="button" class="btn-icon home-menu-toggle" id="btn-home-menu" aria-label="Toggle Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Optional Important Notice Strip (controlled by Admin) -->
+  <div id="home-notice-bar" class="home-notice-bar hidden">
+    <div class="home-container home-notice-inner">
+      <span class="badge badge-warning" id="home-notice-badge">NOTICE</span>
+      <span id="home-notice-text" class="home-notice-text"></span>
+      <button type="button" class="btn-link-light" id="btn-open-notice-modal">Read more</button>
+    </div>
+  </div>
+
+  <!-- Hero Photo Slider (Unlimited Admin Photos, Auto-Adjusting) -->
+  <section id="hero-section" class="hero-slider-wrap">
+    <div class="hero-slider" id="hero-slider">
+      <!-- Default clean branded banner shown when 0 slider photos exist -->
+      <div class="hero-fallback" id="hero-fallback">
+        <div class="home-container hero-fallback-inner">
+          <div class="hero-fallback-text">
+            <h1 id="hero-fallback-title">ExamFlow Pro</h1>
+            <p id="hero-fallback-sub">Online Examination Portal — Access exam schedules, official notifications, downloadable PDF papers, and published results.</p>
+            <div class="hero-fallback-actions">
+              <a href="candidate.html" class="btn btn-primary btn-lg">Candidate Exam Login →</a>
+              <button type="button" class="btn btn-hero-outline btn-lg" id="btn-hero-check-results">Check Results</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Slides injected dynamically from Google Sheets via home.js -->
+      <div class="hero-slides-track" id="hero-slides-track"></div>
+      <button type="button" class="slider-arrow prev hidden" id="slider-prev" aria-label="Previous slide">‹</button>
+      <button type="button" class="slider-arrow next hidden" id="slider-next" aria-label="Next slide">›</button>
+      <div class="slider-dots hidden" id="slider-dots"></div>
+    </div>
+  </section>
+
+  <!-- Main Content: Notifications & Results (Auto-Adjusting Grid) -->
+  <main class="home-main">
+    <div class="home-container">
+      <div class="home-core-grid">
+        <!-- Notifications & PDF Question Papers Card -->
+        <section id="notifications-section" class="home-panel-card">
+          <div class="home-panel-head">
+            <div>
+              <h2>Notifications &amp; Papers</h2>
+              <p>Latest PDF question papers &amp; official notices</p>
+            </div>
+            <span class="badge badge-primary" id="home-papers-badge">0</span>
+          </div>
+          <div class="home-panel-body" id="home-papers-list">
+            <div class="home-empty-soft">No notifications or PDF papers published yet.</div>
+          </div>
+        </section>
+
+        <!-- Results & Quick Access Card -->
+        <section id="results-section" class="home-panel-card">
+          <div class="home-panel-head">
+            <div>
+              <h2>Examination Results</h2>
+              <p>Check scorecards &amp; downloadable response sheets</p>
+            </div>
+            <span class="badge badge-slate" id="home-results-badge">Live</span>
+          </div>
+          <div class="home-panel-body" id="home-results-list">
+            <div class="home-empty-soft">Published exam results will appear here when released.</div>
+          </div>
+          <div class="home-panel-foot">
+            <button type="button" class="btn btn-success btn-block" id="btn-home-open-results">Open Result Portal →</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Dynamic Admin-Created Custom Cards Section (Auto-Adjust CSS Grid!) -->
+      <section id="cards-section" class="home-cards-section hidden">
+        <div class="home-section-heading">
+          <h2>Information &amp; Highlights</h2>
+        </div>
+        <div class="home-cards-grid" id="home-custom-cards-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Branded Footer -->
+  <footer class="home-footer">
+    <div class="home-container home-footer-inner">
+      <div>
+        <strong id="footer-org-name">ExamFlow Pro</strong>
+        <div id="footer-header-note" class="home-footer-note"></div>
+      </div>
+      <div class="home-footer-links">
+        <a href="candidate.html">Candidate Login</a>
+        <a href="#results-section" id="footer-results-link">Check Result</a>
+        <a href="#notifications-section" id="footer-papers-link">Notifications &amp; Papers</a>
+      </div>
+    </div>
+    <div class="home-container home-footer-copy" id="home-footer-copy"></div>
+  </footer>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loading-card"><div class="spinner"></div><span id="loading-text">Loading…</span></div>
+  </div>
+
+  <!-- General Modal (Used for in-page Result Portal + Response Sheet & Notifications/Papers!) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" style="z-index:160">
+    <div class="modal-dialog wide" id="modal-dialog" role="dialog" aria-modal="true" style="max-width:920px">
+      <div class="modal-header">
+        <h3 id="modal-title">Portal</h3>
+        <button type="button" class="btn-icon" id="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox (for response sheet diagrams) -->
+  <div id="image-lightbox" class="lightbox hidden">
+    <button type="button" class="lightbox-close" id="btn-close-lightbox">×</button>
+    <img id="lightbox-img" src="" alt="Diagram" />
+  </div>
+
+  <!-- Important Notice Popup Modal (index.html ONLY!) -->
+  <div id="notice-popup-backdrop" class="modal-backdrop hidden" style="z-index:200">
+    <div class="modal-dialog narrow" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="notice-popup-title">Important Notice</h3>
+        <button type="button" class="btn-icon" id="notice-popup-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <span class="badge badge-primary" id="notice-popup-badge" style="margin-bottom:10px">NOTICE</span>
+        <div id="notice-popup-body" style="font-size:14px;color:var(--text-secondary);white-space:pre-line;line-height:1.65"></div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between">
+        <a href="#notifications-section" class="btn btn-outline btn-sm" id="btn-notice-papers">View PDFs</a>
+        <button type="button" class="btn btn-primary" id="btn-notice-dismiss">Okay, Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamFlow Pro — Candidate Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loading-card"><div class="spinner"></div><span id="loading-text">Please wait…</span></div>
+  </div>
+
+  <!-- VIEW 1: CLEAN CANDIDATE SIGN IN (No URL, no connecting status, no admin UI) -->
+  <section id="view-login" class="portal-centered">
+    <div class="portal-card">
+      <div class="portal-top-brand">
+        <div class="brand-icon" id="portal-brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <span class="brand-name" id="portal-brand-name">ExamFlow Pro</span>
+          <span class="brand-sub" id="portal-brand-tagline">Candidate Examination Portal</span>
+        </div>
+      </div>
+
+      <!-- STEP 1: Enter Roll Number Only -->
+      <form id="form-candidate-roll" class="auth-form">
+        <div class="step-indicator">
+          <span class="step-chip active">1. Roll No</span>
+          <span class="step-line"></span>
+          <span class="step-chip">2. Verify &amp; PIN</span>
+        </div>
+        <div class="auth-header">
+          <h2>Candidate Sign In</h2>
+          <p>Enter your Roll Number to load your examination details.</p>
+        </div>
+        <div class="form-group">
+          <label for="cand-roll-no">Roll Number</label>
+          <input type="text" id="cand-roll-no" placeholder="Enter your Roll Number" required autocomplete="off" style="text-transform:uppercase;font-weight:700;letter-spacing:0.04em" />
+        </div>
+        <div id="cand-roll-error" class="form-alert error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Next →</button>
+      </form>
+
+      <!-- Optional Multi-Exam Picker (only if Roll No has multiple active exams) -->
+      <div id="cand-exam-chooser" class="auth-form hidden">
+        <div class="step-indicator">
+          <span class="step-chip done">1. Roll No ✓</span>
+          <span class="step-line active"></span>
+          <span class="step-chip active">Select Exam</span>
+        </div>
+        <div class="auth-header">
+          <h2>Select Your Examination</h2>
+          <p>Choose the examination you are appearing for.</p>
+        </div>
+        <div id="cand-exam-list" class="exam-choice-list"></div>
+        <button type="button" class="btn btn-outline btn-block" id="btn-cand-chooser-back" style="margin-top:12px">← Back</button>
+      </div>
+
+      <!-- STEP 2: Verify Name / Post Applied or Class / Exam Name + Enter PIN -->
+      <form id="form-candidate-verify" class="auth-form hidden">
+        <div class="step-indicator">
+          <span class="step-chip done">1. Roll No ✓</span>
+          <span class="step-line active"></span>
+          <span class="step-chip active">2. Verify &amp; PIN</span>
+        </div>
+        <div class="auth-header">
+          <h2>Verify Your Details</h2>
+          <p>Confirm your details below, then enter your Access PIN.</p>
+        </div>
+        <div id="cand-verify-card" class="verify-card"></div>
+        <div id="cand-verify-pin-section"></div>
+        <button type="button" class="btn btn-ghost btn-block btn-sm" id="btn-cand-change-roll" style="margin-top:10px">← Not you? Change Roll Number</button>
+      </form>
+    </div>
+
+    <!-- Clean subtle link back to public portal -->
+    <div class="portal-quick-links">
+      <a href="index.html" class="btn btn-outline btn-sm">← Back to Home Page</a>
+    </div>
+
+    <footer class="portal-custom-footer" id="portal-footer-text"></footer>
+  </section>
+
+  <!-- VIEW 1B: STUDENT RESULT PORTAL & RESPONSE SHEET -->
+  <section id="view-result" class="instructions-shell hidden">
+    <header class="cand-header-simple no-print">
+      <div class="brand-mark compact">
+        <div class="brand-icon small" id="res-brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <span class="brand-name" id="res-brand-name">ExamFlow Pro</span>
+          <span class="brand-sub" id="res-brand-tagline">Result Portal</span>
+        </div>
+      </div>
+      <div class="section-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-result-papers">Notifications &amp; Papers</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-result-back">← Back to Portal</button>
+      </div>
+    </header>
+    <div id="result-portal-container" class="instructions-container" style="max-width:920px"></div>
+    <footer class="portal-custom-footer no-print" id="result-footer-text" style="text-align:center;padding-bottom:28px"></footer>
+  </section>
+
+  <!-- VIEW 2: CANDIDATE INSTRUCTIONS -->
+  <section id="view-instructions" class="instructions-shell hidden">
+    <header class="cand-header-simple">
+      <div class="brand-mark compact">
+        <div class="brand-icon small" id="instr-brand-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <span class="brand-name" id="instr-brand-name">ExamFlow Pro</span>
+          <span class="brand-sub" id="instr-brand-tagline"></span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="btn-cand-back-login">Sign Out</button>
+    </header>
+    <div id="instructions-container" class="instructions-container"></div>
+  </section>
+
+  <!-- VIEW 3: ACTIVE LOCKED EXAM -->
+  <section id="view-exam" class="exam-shell hidden">
+    <header class="exam-topbar">
+      <div class="exam-top-left">
+        <div class="brand-icon tiny">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <strong id="exam-ui-title">Examination</strong>
+          <div class="exam-meta-line">
+            <span id="exam-ui-candidate">Candidate</span>
+            <span class="sep">•</span>
+            <span class="badge badge-indigo" id="exam-ui-series">Series A</span>
+            <span class="badge badge-slate" id="exam-ui-shift">Shift 1</span>
+          </div>
+        </div>
+      </div>
+      <div class="exam-top-right">
+        <div class="violation-pill" id="exam-violation-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Warnings: <strong id="exam-warning-count">0</strong> / <span id="exam-warning-max">2</span></span>
+        </div>
+        <div class="timer-pill" id="exam-timer-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="exam-timer">00:00:00</span>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" id="btn-exam-submit-top">Finish Exam</button>
+      </div>
+    </header>
+
+    <div class="exam-proctor-strip">
+      <span><strong>Important:</strong> Use <strong>MOUSE ONLY</strong>. Do not press keyboard keys or switch tabs (2 warnings allowed before auto-submission).</span>
+      <span id="exam-save-status" class="save-indicator">All responses saved</span>
+    </div>
+
+    <div class="exam-body">
+      <div class="question-stage">
+        <div id="exam-question-card" class="exam-question-card"></div>
+        <div class="exam-nav-bar">
+          <div class="nav-left-btns">
+            <button type="button" class="btn btn-outline" id="btn-q-prev">← Previous</button>
+            <button type="button" class="btn btn-warning-outline" id="btn-q-mark">Mark for Review</button>
+            <button type="button" class="btn btn-ghost" id="btn-q-clear">Clear Response</button>
+          </div>
+          <div class="nav-right-btns">
+            <button type="button" class="btn btn-primary" id="btn-q-next">Save &amp; Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="palette-sidebar">
+        <div class="palette-header">
+          <h3>Question Palette</h3>
+          <span id="palette-progress">0 / 0 Answered</span>
+        </div>
+        <div class="palette-legend">
+          <span><i class="leg answered"></i> Answered</span>
+          <span><i class="leg not-answered"></i> Unanswered</span>
+          <span><i class="leg marked"></i> Marked</span>
+          <span><i class="leg ans-marked"></i> Ans &amp; Marked</span>
+        </div>
+        <div id="palette-grid" class="palette-grid"></div>
+        <div class="palette-summary" id="palette-summary"></div>
+        <button type="button" class="btn btn-success btn-block" id="btn-exam-submit-side">Submit Final Exam</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 4: RECEIPT -->
+  <section id="view-receipt" class="receipt-shell hidden">
+    <div id="receipt-card" class="receipt-card"></div>
+  </section>
+
+  <!-- MODALS & OVERLAYS -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-dialog narrow" id="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header"><h3 id="modal-title">Confirm</h3><button type="button" class="btn-icon" id="modal-close">×</button></div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="proctor-warning-modal" class="proctor-modal-backdrop hidden">
+    <div class="proctor-modal">
+      <div class="proctor-icon-ring">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <span class="proctor-badge" id="proctor-modal-badge">WARNING 1 OF 2</span>
+      <h2 id="proctor-modal-title">Warning</h2>
+      <p id="proctor-modal-msg"></p>
+      <div class="proctor-detail" id="proctor-modal-detail"></div>
+      <button type="button" class="btn btn-danger btn-lg btn-block" id="btn-ack-warning">I Understand — Return to Exam</button>
+    </div>
+  </div>
+
+  <div id="fullscreen-overlay" class="proctor-modal-backdrop hidden">
+    <div class="proctor-modal info">
+      <div class="proctor-icon-ring info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      </div>
+      <h2>Fullscreen Mode Required</h2>
+      <p>Please return to fullscreen mode using your mouse to continue the examination.</p>
+      <button type="button" class="btn btn-primary btn-lg btn-block" id="btn-reenter-fullscreen">Re-enter Fullscreen</button>
+    </div>
+  </div>
+
+  <div id="image-lightbox" class="lightbox hidden">
+    <button type="button" class="lightbox-close" id="btn-close-lightbox">×</button>
+    <img id="lightbox-img" src="" alt="Question Diagram" />
+  </div>
+
+  <script src="api.js"></script>
+  <script src="candidate.js"></script>
+</body>
+</html>
